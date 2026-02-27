@@ -12,6 +12,10 @@ const client = new Client({
     partials: [Partials.Channel]
 });
 
+client.on('clientReady', () => {
+    console.log("Ready!");
+});
+
 client.on('messageCreate', context => {
     if (context.author.bot) return;
 
@@ -57,4 +61,5 @@ client.on('messageCreate', context => {
     }*/
 });
 
+console.log("Logging in...");
 client.login(process.env.DISCORD_TOKEN);
